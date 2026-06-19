@@ -57,7 +57,7 @@ class Remove
     std::string inventoryPath;
 
     /** @brief sdbusplus signal matches for fault removed */
-    sdbusplus::bus::match_t matchRemoved;
+    sdbusplus::match matchRemoved;
 
     /** @brief Callback function for fru fault created
      *  @param[in] msg       - Data associated with subscribed signal
@@ -109,7 +109,7 @@ class Add
 
   private:
     /** @brief sdbusplus signal match for fault created */
-    sdbusplus::bus::match_t matchCreated;
+    sdbusplus::match matchCreated;
 
     std::vector<std::unique_ptr<Remove>> removeWatches;
 
