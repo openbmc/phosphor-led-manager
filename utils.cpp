@@ -44,7 +44,7 @@ std::string DBusHandler::getService(const std::string& path,
 PropertyMap DBusHandler::getAllProperties(const std::string& objectPath,
                                           const std::string& interface)
 {
-    PropertyMap properties;
+    PropertyMap properties{};
 
     auto& bus = DBusHandler::getBus();
     auto service = getService(objectPath, interface);
