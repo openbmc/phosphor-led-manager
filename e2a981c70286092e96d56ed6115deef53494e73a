@@ -69,6 +69,24 @@
       "parentUuid": "d093f439_538f03f7",
       "revId": "e2a981c70286092e96d56ed6115deef53494e73a",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287f1a7c_4313678a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003004
+      },
+      "writtenOn": "2026-07-20T04:27:23Z",
+      "side": 1,
+      "message": "This change was prompted by a static analysis (UNINIT) finding. Although PropertyMap (std::unordered_map) is default-constructed as an empty container, the analyzer reported it as potentially uninitialized when returned on the early-return path. Initializing it with {} makes the initialization explicit, resolves the static analysis finding, and does not change the runtime behavior.",
+      "parentUuid": "34a0cfbc_029a6d74",
+      "revId": "e2a981c70286092e96d56ed6115deef53494e73a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
