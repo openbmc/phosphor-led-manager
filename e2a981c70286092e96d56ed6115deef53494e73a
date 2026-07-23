@@ -159,6 +159,24 @@
       "parentUuid": "165a708e_c648ea5c",
       "revId": "e2a981c70286092e96d56ed6115deef53494e73a",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfaa256_1e938646",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003004
+      },
+      "writtenOn": "2026-07-23T04:46:03Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll update the commit message to describe the underlying code issue rather than referencing Coverity specifically.",
+      "parentUuid": "5407c35c_22e99633",
+      "revId": "e2a981c70286092e96d56ed6115deef53494e73a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
