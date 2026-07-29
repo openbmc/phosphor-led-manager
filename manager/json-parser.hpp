@@ -7,6 +7,7 @@
 #include <nlohmann/json.hpp>
 #include <phosphor-logging/lg2.hpp>
 #include <sdbusplus/bus.hpp>
+#include <sdbusplus/message/types.hpp>
 #include <sdeventplus/event.hpp>
 
 #include <filesystem>
@@ -97,6 +98,72 @@ static void loadJsonConfigV1GroupMember(const Json& member,
     ledActions.emplace(ledAction);
 }
 
+/** @brief Resolve a single association endpoint string.
+ *
+ *  Raw endpoint string can be transformed in two ways:
+ *    1. If the endpoint does not start with '/', prepend the inventory root
+ *       "/xyz/openbmc_project/inventory/".
+ *    2. Substitute the "${groupname}" token with the group name, optionally
+ *       stripping a suffix from the group name first (endpointStrip).
+ *
+ *  @param[in] endpoint  - Raw "endpoint" value from the JSON.
+ *  @param[in] groupName - Name of the LED group being parsed.
+ *  @param[in] strip     - Suffix stripped from groupName before token
+ *                         substitution (may be empty).
+ *
+ *  @return Fully-resolved absolute endpoint path.
+ */
+static sdbusplus::object_path resolveEndpoint(const std::string& endpoint,
+                                              const std::string& groupName,
+                                              const std::string& strip)
+{
+    static const sdbusplus::object_path inventoryRoot{
+        "/xyz/openbmc_project/inventory"};
+    static constexpr std::string_view groupnameToken = "${groupname}";
+
+    std::string result = endpoint.starts_with('/')
+                             ? endpoint
+                             : inventoryRoot.str + '/' + endpoint;
+
+    auto pos = result.find(groupnameToken);
+    if (pos != std::string::npos)
+    {
+        std::string baseName = groupName;
+        if (!strip.empty() && baseName.ends_with(strip))
+        {
+            baseName = baseName.substr(0, baseName.size() - strip.size());
+        }
+        result.replace(pos, groupnameToken.size(), baseName);
+    }
+
+    return sdbusplus::object_path{result};
+}
+
+/** @brief Parse one entry from a group's "associations" array and append to
+ *         the associations vector.
+ *
+ *  @param[in]  assoc      - A single element of the "associations" JSON array.
+ *  @param[in]  groupName  - Name of the LED group (passed to resolveEndpoint).
+ *  @param[out] associations - Vector to append the resolved tuple to.
+ */
+static void loadJsonConfigV1GroupAssociation(
+    const Json& assoc, const std::string& groupName,
+    std::vector<phosphor::led::Layout::AssociationTuple>& associations)
+{
+    std::string fwd = assoc.value("forward", "identified_by");
+    std::string rev = assoc.value("reverse", "identifying");
+    std::string ep = assoc.value("endpoint", "");
+
+    if (fwd.empty() || rev.empty() || ep.empty())
+    {
+        return;
+    }
+
+    associations.emplace_back(
+        fwd, rev,
+        resolveEndpoint(ep, groupName, assoc.value("endpointStrip", "")));
+}
+
 static void loadJsonConfigV1Group(const Json& entry,
                                   phosphor::led::GroupMap& ledMap)
 {
@@ -125,6 +192,12 @@ static void loadJsonConfigV1Group(const Json& entry,
     // containing the name and properties.
     groupLayout.actionSet = ledActions;
     groupLayout.priority = priority;
+
+    for (const auto& assoc : entry.value("associations", Json::array()))
+    {
+        loadJsonConfigV1GroupAssociation(assoc, groupName,
+                                         groupLayout.associations);
+    }
 
     ledMap.emplace(objpath, groupLayout);
 }
