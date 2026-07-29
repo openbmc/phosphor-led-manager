@@ -47,6 +47,13 @@
                     "Period": 1000,
                     "Priority": "Blink"
                 }
+            ],
+            "associations": [
+                {
+                    "forward": "identified_by",
+                    "reverse": "identifying",
+                    "endpoint": "/xyz/openbmc_project/inventory/system/board/Test_System"
+                }
             ]
         }
     ]

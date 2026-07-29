@@ -158,6 +158,39 @@ xyz.openbmc_project.Led.Group Asserted b true
 The program can then use the _xyz.openbmc_project.Led.Physical_ dbus interface
 exposed by _phosphor-led-sysfs_ to set each LED state.
 
+## Configuration: Associations
+
+An LED group can declare `xyz.openbmc_project.Association.Definitions` entries
+that associate the group with an inventory object. This is the standard OpenBMC
+mechanism used by bmcweb to discover and drive the correct LEDs for
+LocationIndicatorActive properties in Redfish.
+
+Associations are declared in the JSON config using the `"associations"` array on
+a group entry. Each element is an `(forward, reverse, endpoint)` tuple.
+`"forward"` and `"reverse"` default to `"identified_by"` and `"identifying"`
+respectively. `"endpoint"` is the absolute D-Bus path of the inventory object
+the group identifies.
+
+### Example
+
+```json
+{
+  "leds": [
+    {
+      "group": "enclosure_identify",
+      "members": [
+        { "Name": "front_id", "Action": "Blink", "DutyOn": 50, "Period": 1000 }
+      ],
+      "associations": [
+        {
+          "endpoint": "/xyz/openbmc_project/inventory/system/chassis"
+        }
+      ]
+    }
+  ]
+}
+```
+
 ## How to Build
 
 ```text
