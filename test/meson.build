@@ -28,6 +28,7 @@ test_sources = [
 tests = [
     'utest.cpp',
     'utest-led-json.cpp',
+    'utest-group-associations.cpp',
     'utest-group-priority.cpp',
     'utest-config-validator.cpp',
 ]

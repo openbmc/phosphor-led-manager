@@ -7,6 +7,7 @@
 #include <nlohmann/json.hpp>
 #include <phosphor-logging/lg2.hpp>
 #include <sdbusplus/bus.hpp>
+#include <sdbusplus/message/types.hpp>
 #include <sdeventplus/event.hpp>
 
 #include <filesystem>
@@ -97,6 +98,50 @@ static void loadJsonConfigV1GroupMember(const Json& member,
     ledActions.emplace(ledAction);
 }
 
+/** @brief Resolve a single association endpoint string.
+ *
+ *  Prepends the inventory root (/xyz/openbmc_project/inventory/) if the
+ *  ednpoint is a relative path.
+ *
+ *  @param[in] endpoint  - Raw "endpoint" value from the JSON.
+ *
+ *  @return Fully-resolved absolute endpoint path.
+ */
+static sdbusplus::object_path resolveEndpoint(const std::string& endpoint)
+{
+    static const sdbusplus::object_path inventoryRoot{
+        "/xyz/openbmc_project/inventory"};
+
+    std::string result = endpoint.starts_with('/')
+                             ? endpoint
+                             : inventoryRoot.str + '/' + endpoint;
+
+    return sdbusplus::object_path{result};
+}
+
+/** @brief Parse one entry from a group's "associations" array and append to
+ *         the associations vector.
+ *
+ *  @param[in]  assoc        - A single element of the "associations" JSON
+ * array.
+ *  @param[out] associations - Vector to append the resolved tuple to.
+ */
+static void loadJsonConfigV1GroupAssociation(
+    const Json& assoc,
+    std::vector<phosphor::led::Layout::AssociationTuple>& associations)
+{
+    std::string fwd = assoc.value("forward", "identified_by");
+    std::string rev = assoc.value("reverse", "identifying");
+    std::string ep = assoc.value("endpoint", "");
+
+    if (fwd.empty() || rev.empty() || ep.empty())
+    {
+        return;
+    }
+
+    associations.emplace_back(fwd, rev, resolveEndpoint(ep));
+}
+
 static void loadJsonConfigV1Group(const Json& entry,
                                   phosphor::led::GroupMap& ledMap)
 {
@@ -125,6 +170,11 @@ static void loadJsonConfigV1Group(const Json& entry,
     // containing the name and properties.
     groupLayout.actionSet = ledActions;
     groupLayout.priority = priority;
+
+    for (const auto& assoc : entry.value("associations", Json::array()))
+    {
+        loadJsonConfigV1GroupAssociation(assoc, groupLayout.associations);
+    }
 
     ledMap.emplace(objpath, groupLayout);
 }
