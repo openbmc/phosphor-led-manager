@@ -3,7 +3,9 @@
 #include "ledlayout.hpp"
 
 #include <string>
+#include <tuple>
 #include <unordered_map>
+#include <vector>
 
 namespace phosphor
 {
@@ -15,12 +17,17 @@ namespace led
 namespace Layout
 {
 
+/** @brief A single Association.Definitions tuple: (forward, reverse, endpoint)
+ */
+using AssociationTuple = std::tuple<std::string, std::string, std::string>;
+
 /** @brief Name of the Group and its properties
  */
 struct GroupLayout
 {
     int priority = 0;
     ActionSet actionSet;
+    std::vector<AssociationTuple> associations = {};
 };
 
 struct CompareGroupLayout

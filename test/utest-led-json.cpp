@@ -68,4 +68,16 @@ TEST(loadJsonConfig, testGoodPath)
             ASSERT_TRUE(false);
         }
     }
+
+    auto& enclosureIdentifyAssocs = ledMap.at(enclosureIdentify).associations;
+    ASSERT_EQ(enclosureIdentifyAssocs.size(), 1U);
+    ASSERT_EQ(std::get<0>(enclosureIdentifyAssocs[0]), "identified_by");
+    ASSERT_EQ(std::get<1>(enclosureIdentifyAssocs[0]), "identifying");
+    ASSERT_EQ(std::get<2>(enclosureIdentifyAssocs[0]),
+              "/xyz/openbmc_project/inventory/system/board/Test_System");
+
+    // groups without associations have an empty vector
+    ASSERT_EQ(ledMap.at(bmcBooted).associations.size(), 0U);
+    ASSERT_EQ(ledMap.at(powerOn).associations.size(), 0U);
+    ASSERT_EQ(ledMap.at(powerOff).associations.size(), 0U);
 }

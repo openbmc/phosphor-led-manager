@@ -64,6 +64,7 @@ int main(int argc, char** argv)
 
         groups.emplace_back(std::make_unique<phosphor::led::Group>(
             bus, LAMP_TEST_OBJECT, manager, serializePtr,
+            std::vector<phosphor::led::Layout::AssociationTuple>{},
             [&lampTest](auto&& arg1, auto&& arg2) {
                 return lampTest->requestHandler(
                     std::forward<decltype(arg1)>(arg1),
@@ -83,7 +84,8 @@ int main(int argc, char** argv)
     std::ranges::transform(systemLedMap, std::back_inserter(groups),
                            [&bus, &manager, serializePtr](auto& grp) {
                                return std::make_unique<phosphor::led::Group>(
-                                   bus, grp.first, manager, serializePtr);
+                                   bus, grp.first, manager, serializePtr,
+                                   grp.second.associations);
                            });
 
     // Attach the bus to sd_event to service user requests
