@@ -7,11 +7,15 @@
 #include <nlohmann/json.hpp>
 #include <phosphor-logging/lg2.hpp>
 #include <sdbusplus/bus.hpp>
+#include <sdbusplus/message/types.hpp>
 #include <sdeventplus/event.hpp>
 
+#include <algorithm>
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <string_view>
 
 namespace fs = std::filesystem;
 
@@ -97,6 +101,48 @@ static void loadJsonConfigV1GroupMember(const Json& member,
     ledActions.emplace(ledAction);
 }
 
+/** @brief Parse one entry from a group's "associations" array and append to
+ *         the associations vector.
+ *
+ *  @param[in]  assoc        - A single element of the "associations" JSON
+ * array.
+ *  @param[out] associations - Vector to append the resolved tuple to.
+ */
+static void loadJsonConfigV1GroupAssociation(
+    const Json& assoc,
+    std::vector<phosphor::led::Layout::AssociationTuple>& associations)
+{
+    // Valid forward/reverse pairs in xyz.openbmc_project.Led.Group
+    // (forward is the link created on the LED group; reverse is the link on
+    // the endpoint). This set must be kept in sync if that file is updated.
+    static constexpr auto validAssociations =
+        std::to_array<std::pair<std::string_view, std::string_view>>(
+            {{"identified_by", "identifying"},
+             {"fault_identified_by", "fault_identifying"}});
+
+    std::string fwd = assoc.value("forward", "identified_by");
+    std::string rev = assoc.value("reverse", "identifying");
+    std::string ep = assoc.value("endpoint", "");
+
+    if (fwd.empty() || rev.empty() || ep.empty())
+    {
+        return;
+    }
+
+    auto it = std::ranges::find_if(validAssociations, [&](const auto& p) {
+        return p.first == fwd && p.second == rev;
+    });
+    if (it == validAssociations.end())
+    {
+        lg2::error("Invalid association '{FWD}'/'{REV}' -- not defined in "
+                   "Led/Group.interface.yaml",
+                   "FWD", fwd, "REV", rev);
+        return;
+    }
+
+    associations.emplace_back(fwd, rev, sdbusplus::object_path(ep));
+}
+
 static void loadJsonConfigV1Group(const Json& entry,
                                   phosphor::led::GroupMap& ledMap)
 {
@@ -125,6 +171,11 @@ static void loadJsonConfigV1Group(const Json& entry,
     // containing the name and properties.
     groupLayout.actionSet = ledActions;
     groupLayout.priority = priority;
+
+    for (const auto& assoc : entry.value("associations", Json::array()))
+    {
+        loadJsonConfigV1GroupAssociation(assoc, groupLayout.associations);
+    }
 
     ledMap.emplace(objpath, groupLayout);
 }
