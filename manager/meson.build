@@ -3,6 +3,8 @@ sources = [
     'led-main.cpp',
     'manager.cpp',
     'serialize.cpp',
+    'json-parser.cpp',
+    'json-config.cpp',
     '../utils.cpp',
     'config-validator.cpp',
     'lamptest/lamptest.cpp',
