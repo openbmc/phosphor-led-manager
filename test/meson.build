@@ -22,6 +22,8 @@ endif
 test_sources = [
     '../manager/manager.cpp',
     '../manager/config-validator.cpp',
+    '../manager/json-config.cpp',
+    '../manager/json-parser.cpp',
     '../utils.cpp',
 ]
 
