@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4fbf161_b5cb313a",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001621
+      },
+      "writtenOn": "2026-08-24T22:00:55Z",
+      "side": 1,
+      "message": "I have a proposed new interface. Please let me know how you feel about this.\n\ntemplate_leds - Top level key holding array of variable set objects. Each\n    object describes one expansion pass: a list of named variables (each\n    holding an array of values to iterate over) and a list of group templates.\n      \nBoth \"leds\" and \"template_leds\" may coexist in the same file. So unique entries\ncould still be used and existing configs would still be supported.\n\n\nE.g. Defining as a count. Here ${fan} will substitute as \"fan0, fan1, ...  fan11\nWith the resulting fan0_ok, fan0_fail, ... fan11_ok, fan11_fail groups created.\n```\n{\n  \"template_leds\": [\n    {\n      \"vars\": [\n        { \"name\": \"fan\", \"base\": \"fan\", \"count\": 12 }\n      ],\n      \"groups\": [\n        {\n          \"group\": \"${fan}_ok\",\n          \"members\": [\n            { \"Name\": \"led_${fan}_blue\",  \"Action\": \"On\",  \"DutyOn\": 50, \"Period\": 0 },\n            { \"Name\": \"led_${fan}_amber\", \"Action\": \"Off\", \"DutyOn\": 50, \"Period\": 0 }    \n          ],\n          \"associations\": [\n            { \"endpoint\": \"system/chassis/motherboard/${fan}\" }\n          ] \n        },\n        { \n          \"group\": \"${fan}_fail\",\n          \"members\": [\n            { \"Name\": \"led_${fan}_blue\",  \"Action\": \"Off\", \"DutyOn\": 50, \"Period\": 0 },   \n            { \"Name\": \"led_${fan}_amber\", \"Action\": \"On\",  \"DutyOn\": 50, \"Period\": 0 }\n          ] \n        } \n      ]   \n    }     \n  ],        \n  \"leds\": [\n...     \n```   \nSimilar example where both cpu and cpu_led are substituted.\n```\n{\n  \"template_leds\": [\n    {\n      \"vars\": [\n        { \"name\": \"cpu\",     \"base\": \"cpu\",         \"count\": 2 },\n        { \"name\": \"cpu_led\", \"base\": \"pca955x_cpu\", \"count\": 2 }\n...\n```\n\nExample where the names do not follow a clear index pattern. Instead an\nenumerated array can be used to define the members. Note the two forms can be\nmixed in a single object. If array counts don\u0027t match the schema validator will\nshow an error.\n```\n{\n  \"template_leds\": [\n    {\n      \"vars\": [\n        { \"name\": \"module\", \"base\": \"module\", \"count\": 2 },\n        { \"name\": \"module_led\", \"values\": [\"hw_led_x\", \"hw_led_y\"] }\n      ],\n      \"groups\": [\n        {\n          \"group\": \"${module}_fault\",\n          \"members\": [\n            { \"Name\": \"${module_led}\",    \"Action\": \"On\",   \"DutyOn\": 50, \"Period\": 0,    \"Priority\": \"Blink\" },\n            { \"Name\": \"shared_fault_led\", \"Action\": \"On\",   \"DutyOn\": 50, \"Period\": 0,    \"Priority\": \"Blink\" }\n          ]\n        },\n        {\n          \"group\": \"${module}_identify\",\n          \"members\": [\n            { \"Name\": \"${module_led}\",    \"Action\": \"Blink\",\"DutyOn\": 50, \"Period\": 1000, \"Priority\": \"Blink\" },\n            { \"Name\": \"shared_id_led\",    \"Action\": \"On\",   \"DutyOn\": 50, \"Period\": 0,    \"Priority\": \"Blink\" }\n          ],\n          \"associations\": [\n            { \"endpoint\": \"system/chassis/${module}\" }\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+      "parentUuid": "185fd632_e528bf33",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 6
+      },
+      "revId": "c7f7c1f3d02bd6c383915a8606594e563532733c",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5676a72f_fed96ab6",
         "filename": "manager/json-parser.hpp",
         "patchSetId": 1
