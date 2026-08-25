@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5909a96_cfccbfae",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-25T15:08:33Z",
+      "side": 1,
+      "message": "\u003e I have a proposed new interface. Please let me know how you feel about this.\n\nyou have my seal of approval with this idea, i don\u0027t see any problem with it 👍",
+      "parentUuid": "e4fbf161_b5cb313a",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 6
+      },
+      "revId": "c7f7c1f3d02bd6c383915a8606594e563532733c",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5676a72f_fed96ab6",
         "filename": "manager/json-parser.hpp",
         "patchSetId": 1
