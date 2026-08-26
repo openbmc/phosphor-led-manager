@@ -191,6 +191,162 @@ the group identifies.
 }
 ```
 
+## Configuration: `template_leds`
+
+When multiple groups share the same structure with only a name varying (e.g.
+per-fan or per-CPU identify groups), `"template_leds"` eliminates the
+repetition. It is a top-level array of expansion entries that sit alongside
+`"leds"`. Each entry declares one or more named variables and one or more group
+templates. The parser expands each index across all variables and emits a normal
+group for each index.
+
+```json
+{
+    "leds": [ ... ],
+    "template_leds": [
+        {
+            "vars": [ ... ],
+            "groups": [ ... ]
+        }
+    ]
+}
+```
+
+### Variable fields
+
+Each element of `"vars"` declares one named variable:
+
+| Field      | Required           | Description                                                           |
+| ---------- | ------------------ | --------------------------------------------------------------------- |
+| `"name"`   | yes                | Variable name; used as the token name in `${name}` substitutions      |
+| `"base"`   | with `"count"`     | String prefix; values are produced by appending the index             |
+| `"count"`  | with `"base"`      | Number of values to generate; must be a positive integer              |
+| `"start"`  | no                 | Starting index (default `0`); first generated value is `base + start` |
+| `"values"` | alt. to base/count | Explicit list of string values                                        |
+
+Either `"values"` or (`"base"` + `"count"`) must be present on each variable;
+specifying both is an error. Multiple variables in one entry are iterated
+together by index; all arrays within an entry must have the same length.
+
+### Variable declaration forms
+
+**Generated sequence** - `"base"` + `"count"`, with optional `"start"` (default
+0):
+
+```json
+{ "name": "fan", "base": "myfan", "count": 6 }
+```
+
+Produces `myfan0` through `myfan5`. With `"start": 1` produces `myfan1` through
+`myfan6`.
+
+**Explicit values list** - enumerate every value directly:
+
+```json
+{ "name": "cpu", "values": ["cpuA", "cpuB", "cpuC"] }
+```
+
+Both forms may be mixed within the same `"vars"` array, provided all resulting
+arrays have the same length.
+
+### Fields that accept `${varname}` tokens
+
+- `[group]` - the group name
+- `[members][Name]` - the physical LED name
+- `[associations][endpoint]` - the inventory object path
+
+### Example: multiple entries in `template_leds` combined with `leds`
+
+```json
+{
+  "template_leds": [
+    {
+      "vars": [{ "name": "fan", "base": "fan", "count": 6 }],
+      "groups": [
+        {
+          "group": "${fan}_fault",
+          "members": [
+            {
+              "Name": "${fan}_pcaXXX",
+              "Action": "On",
+              "DutyOn": 50,
+              "Period": 0,
+              "Priority": "Blink"
+            }
+          ]
+        },
+        {
+          "group": "${fan}_identify",
+          "members": [
+            {
+              "Name": "${fan}_pcaXXX",
+              "Action": "Blink",
+              "DutyOn": 50,
+              "Period": 1000,
+              "Priority": "Blink"
+            }
+          ],
+          "associations": [
+            {
+              "endpoint": "/xyz/openbmc_project/inventory/system/chassis/motherboard/${fan}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vars": [
+        { "name": "cpu", "base": "cpu", "count": 2 },
+        { "name": "cpu_led", "base": "hw_led", "count": 2 }
+      ],
+      "groups": [
+        {
+          "group": "${cpu}_fault",
+          "members": [
+            {
+              "Name": "${cpu_led}",
+              "Action": "On",
+              "DutyOn": 50,
+              "Period": 0,
+              "Priority": "Blink"
+            }
+          ]
+        },
+        {
+          "group": "${cpu}_identify",
+          "members": [
+            {
+              "Name": "${cpu_led}",
+              "Action": "Blink",
+              "DutyOn": 50,
+              "Period": 1000,
+              "Priority": "Blink"
+            }
+          ],
+          "associations": [
+            {
+              "endpoint": "/xyz/openbmc_project/inventory/system/chassis/motherboard/${cpu}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "leds": [
+    { "group": "enclosure_identify", "members": ["..."] },
+    { "group": "enclosure_fault", "members": ["..."] }
+  ]
+}
+```
+
+The two `template_leds` entries are processed independently - the fan entry
+iterates 6 times (producing 12 groups) and the CPU entry iterates 2 times
+(producing 4 groups). They share no variables and impose no constraints on each
+other. The `"leds"` entries for enclosure-level groups that don't vary stay as
+literal entries. The CPU entry uses two variables together because the group
+name prefix (`cpu`) and the LED hardware name prefix (`hw_led`) differ - a
+single variable cannot derive both.
+
 ## How to Build
 
 ```text
