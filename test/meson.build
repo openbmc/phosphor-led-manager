@@ -31,6 +31,7 @@ tests = [
     'utest-group-associations.cpp',
     'utest-group-priority.cpp',
     'utest-config-validator.cpp',
+    'utest-template-leds.cpp',
 ]
 if get_option('persistent-led-asserted').allowed()
     test_sources += ['../manager/serialize.cpp']
