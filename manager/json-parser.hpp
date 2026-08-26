@@ -11,8 +11,11 @@
 #include <sdeventplus/event.hpp>
 
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <iostream>
+#include <map>
+#include <optional>
 
 namespace fs = std::filesystem;
 
@@ -179,6 +182,228 @@ static void loadJsonConfigV1Group(const Json& entry,
     ledMap.emplace(objpath, groupLayout);
 }
 
+/** @brief Expand one variable declaration into a vector of string values.
+ *
+ *  Two forms are accepted:
+ *    - { "name": "x", "values": ["a","b","c"] }
+ *    - { "name": "x", "base": "fan", "count": 3 }             -> fan0 fan1 fan2
+ *    - { "name": "x", "base": "fan", "count": 3, "start": 1 } -> fan1 fan2 fan3
+ *
+ *  @param[in] varDecl - One element of the "vars" JSON array.
+ *  @return Expanded string values, or std::nullopt if the declaration is
+ *          invalid (error already logged).
+ */
+static std::optional<std::vector<std::string>> expandVar(const Json& varDecl)
+{
+    const bool hasValues = varDecl.contains("values");
+    const bool hasBase = varDecl.contains("base");
+    const bool hasCount = varDecl.contains("count");
+    const std::string name = varDecl.value("name", "?");
+
+    if (hasValues && (hasBase || hasCount))
+    {
+        lg2::error(
+            "template_leds variable '{VAR}': cannot specify both 'values' and 'base'/'count'",
+            "VAR", name);
+        return std::nullopt;
+    }
+    if (!hasValues && !(hasBase && hasCount))
+    {
+        lg2::error(
+            "template_leds variable '{VAR}': must specify either 'values' or both 'base' and 'count'",
+            "VAR", name);
+        return std::nullopt;
+    }
+
+    if (hasValues)
+    {
+        return varDecl.at("values").get<std::vector<std::string>>();
+    }
+
+    // Expand base + count form
+    const std::string base = varDecl.value("base", "");
+    const int count = varDecl.value("count", 0);
+    const int start = varDecl.value("start", 0);
+
+    if (count <= 0)
+    {
+        lg2::error(
+            "template_leds variable '{VAR}': 'count' must be at least one",
+            "VAR", name);
+        return std::nullopt;
+    }
+
+    if (start < 0)
+    {
+        lg2::error(
+            "template_leds variable '{VAR}': 'start' must be a non-negative integer",
+            "VAR", name);
+        return std::nullopt;
+    }
+
+    std::vector<std::string> result;
+    result.reserve(static_cast<size_t>(count));
+    for (int i = start; i < start + count; ++i)
+    {
+        result.push_back(base + std::to_string(i));
+    }
+    return result;
+}
+
+/** @brief Substitute ${varname} tokens in a template string.
+ *
+ *  Tokens whose name is not present in vars are left unchanged.
+ *
+ *  @param[in] tmpl  - String possibly containing ${varname} tokens.
+ *  @param[in] vars  - Map of variable name -> expanded values array.
+ *  @param[in] index - Index into each values array to use for substitution.
+ *  @return String with all recognized tokens replaced.
+ */
+static std::string applyVars(
+    const std::string& tmpl,
+    const std::map<std::string, std::vector<std::string>>& vars, size_t index)
+{
+    std::string result = tmpl;
+    for (const auto& [name, values] : vars)
+    {
+        const std::string token = "${" + name + "}";
+        const std::string& value = values[index];
+        std::string::size_type pos = 0;
+        while ((pos = result.find(token, pos)) != std::string::npos)
+        {
+            result.replace(pos, token.size(), value);
+            pos += value.size();
+        }
+    }
+    return result;
+}
+
+/** @brief Expand one template_leds entry and insert resulting groups into
+ * ledMap.
+ *
+ *  Reads "vars" and "groups" from entry, expands each variable, then iterates
+ *  all variable arrays in lockstep by index.  For each index substitutes
+ *  ${varname} tokens in:
+ *    - the "group" name
+ *    - each element's "Name" field within *  "members", and
+ *    - each element's "endpoint" field within "associations".
+ *  Then calls loadJsonConfigV1Group() for each resulting group.
+ *
+ *  If the entry is structurally invalid the entry is skipped and an error is
+ *  logged; no exception is thrown.
+ *
+ *  @param[in]  entry      - One element of the "template_leds" JSON array.
+ *  @param[out] ledMap     - Destination group map.
+ *  @param[in]  entryIndex - Zero-based index of this entry (for log context).
+ */
+static void loadJsonConfigV1TemplateEntry(
+    const Json& entry, phosphor::led::GroupMap& ledMap, size_t entryIndex)
+{
+    const Json emptyArr = Json::array();
+    const std::string ctx = std::format("template_leds[{}]", entryIndex);
+
+    // Validate entry before doing any work
+
+    if (!entry.contains("vars") || entry.at("vars").empty())
+    {
+        lg2::error("{CTX}: 'vars' must be a non-empty array, skipping entry",
+                   "CTX", ctx);
+        return;
+    }
+
+    if (!entry.contains("groups") || entry.at("groups").empty())
+    {
+        lg2::error("{CTX}: 'groups' must be a non-empty array, skipping entry",
+                   "CTX", ctx);
+        return;
+    }
+
+    for (const auto& grp : entry.at("groups"))
+    {
+        if (grp.value("group", "").empty())
+        {
+            lg2::error(
+                "{CTX}: each group template must have a non-empty 'group' field, skipping entry",
+                "CTX", ctx);
+            return;
+        }
+    }
+
+    // Expand all variables into a name -> values map.
+    // Array size consistency is checked as each variable is added.
+    std::map<std::string, std::vector<std::string>> vars;
+    size_t nElements = 0;
+
+    for (const auto& varDecl : entry.value("vars", emptyArr))
+    {
+        const std::string varName = varDecl.value("name", "");
+        if (varName.empty())
+        {
+            lg2::error("{CTX}: variable missing 'name' field, skipping entry",
+                       "CTX", ctx);
+            return;
+        }
+        auto expanded = expandVar(varDecl);
+        if (!expanded)
+        {
+            lg2::error("{CTX}: invalid variable declaration, skipping entry",
+                       "CTX", ctx);
+            return;
+        }
+        if (vars.empty())
+        {
+            nElements = expanded->size();
+        }
+        else if (expanded->size() != nElements)
+        {
+            lg2::error(
+                "{CTX}: variables have different lengths, skipping entry",
+                "CTX", ctx);
+            return;
+        }
+        vars.emplace(varName, std::move(*expanded));
+    }
+
+    const auto& groups = entry.value("groups", emptyArr);
+
+    for (size_t i = 0; i < nElements; ++i)
+    {
+        // Expand each group template into a concrete JSON node
+        for (const auto& groupTmpl : groups)
+        {
+            Json concrete = groupTmpl;
+
+            concrete["group"] =
+                applyVars(groupTmpl.value("group", ""), vars, i);
+
+            if (groupTmpl.contains("members"))
+            {
+                for (auto& m : concrete["members"])
+                {
+                    if (m.contains("Name"))
+                    {
+                        m["Name"] = applyVars(m.value("Name", ""), vars, i);
+                    }
+                }
+            }
+
+            if (groupTmpl.contains("associations"))
+            {
+                for (auto& a : concrete["associations"])
+                {
+                    if (a.contains("endpoint"))
+                    {
+                        a["endpoint"] =
+                            applyVars(a.value("endpoint", ""), vars, i);
+                    }
+                }
+            }
+
+            loadJsonConfigV1Group(concrete, ledMap);
+        }
+    }
+}
+
 /** @brief Load JSON config and return led map (JSON version 1)
  *
  *  @return phosphor::led::GroupMap
@@ -194,6 +419,13 @@ phosphor::led::GroupMap loadJsonConfigV1(const Json& json)
     for (const auto& entry : leds)
     {
         loadJsonConfigV1Group(entry, ledMap);
+    }
+
+    size_t entryIndex = 0;
+    for (const auto& entry : json.value("template_leds", Json::array()))
+    {
+        loadJsonConfigV1TemplateEntry(entry, ledMap, entryIndex);
+        ++entryIndex;
     }
 
     return ledMap;

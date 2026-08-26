@@ -56,5 +56,29 @@
                 }
             ]
         }
+    ],
+    "template_leds": [
+        {
+            "vars": [{ "name": "fan", "base": "fan", "count": 2 }],
+            "groups": [
+                {
+                    "group": "${fan}_identify",
+                    "members": [
+                        {
+                            "Name": "${fan}_led",
+                            "Action": "Blink",
+                            "DutyOn": 50,
+                            "Period": 1000,
+                            "Priority": "Blink"
+                        }
+                    ],
+                    "associations": [
+                        {
+                            "endpoint": "system/board/${fan}"
+                        }
+                    ]
+                }
+            ]
+        }
     ]
 }
