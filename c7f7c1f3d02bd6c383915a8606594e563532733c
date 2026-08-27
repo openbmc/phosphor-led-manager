@@ -143,6 +143,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d347dab_d12959e4",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001621
+      },
+      "writtenOn": "2026-08-27T22:42:50Z",
+      "side": 1,
+      "message": "I have removed the variable substitution from this commit. I\u0027ve created a new commit to handle the substitution more generally as noted above. So this commit is simplified to just add the ability to create the associations within the current phosphor-led-manager framework.\n\nNew commit: https://gerrit.openbmc.org/c/openbmc/phosphor-led-manager/+/94050",
+      "parentUuid": "a5909a96_cfccbfae",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 6
+      },
+      "revId": "c7f7c1f3d02bd6c383915a8606594e563532733c",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5676a72f_fed96ab6",
