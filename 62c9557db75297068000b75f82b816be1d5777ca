@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1338fa2b_3c67d105",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-28T11:29:10Z",
+      "side": 1,
+      "message": "on further consideration i have some doubts about this feature to shortcut the object path put a base path as prefix. It feels somewhat arbitrary to choose a particular base path and makes the config less readable.\nOn the other hand it makes it easier to write these configs. So IMO it\u0027s not straightforward to say if the feature is good or not.\n\nSince it\u0027s not necessary to have this shortcut feature for the initial implementation, can it be added in a later patch and for this patch only support the full object path?",
+      "range": {
+        "startLine": 101,
+        "startChar": 56,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b42636_095a2261",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-28T11:29:10Z",
+      "side": 1,
+      "message": "```suggestion\n\n    return  endpoint.starts_with(\u0027/\u0027)\n                             ? sdbusplus::object_path(endpoint)\n                             : inventoryRoot / endpoint;\n\n```\n\ndirect access to  `.str` is deprecated",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a01dd9_9c5b09eb",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-28T11:29:10Z",
+      "side": 1,
+      "message": "Should we check the configured association against the list of led associations from `yaml/xyz/openbmc_project/Led/Group.interface.yaml` ?",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1b5e8e_9effed6b",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-28T11:29:10Z",
+      "side": 1,
+      "message": "closing this since the original concern has been resolved.",
+      "parentUuid": "dfbe9957_f00eaa05",
+      "range": {
+        "startLine": 197,
+        "startChar": 60,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "c7f7c1f3d02bd6c383915a8606594e563532733c",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ac39498_457b21fd",
