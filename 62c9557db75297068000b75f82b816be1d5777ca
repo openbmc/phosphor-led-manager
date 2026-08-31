@@ -92,6 +92,30 @@
       },
       "revId": "62c9557db75297068000b75f82b816be1d5777ca",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43eac9a9_e0ae547a",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-31T13:42:06Z",
+      "side": 1,
+      "message": "I\u0027m thinking about a case where someone might accidentally put something like\n```\n    \"forward\": \"powering\"\n```\n\nwhich would not make sense for an LED group. IMO configuration should be checked by the application before use to fail fast (error on configuration parsing) rather than leaving the misconfiguration bug to be later found during testing.\n\nIdeally this would happen at build time like with EM config validation feature but that\u0027s not something led manager currently supports AFAIK.",
+      "parentUuid": "f18f8d88_8c12cdf8",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
