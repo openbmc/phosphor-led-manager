@@ -22,6 +22,30 @@
       },
       "revId": "f1ed34b22b7c5dd70a161eb2466c1de5137ae0cb",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7934362a_6155ffda",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001621
+      },
+      "writtenOn": "2026-08-31T19:03:27Z",
+      "side": 1,
+      "message": "Good point! I\u0027ve refactored out to a couple of subfunctions. Thank you for the review and of course the original suggestion of the template_leds format.",
+      "parentUuid": "e61cffd0_d8c9d0c1",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 301,
+        "endChar": 1
+      },
+      "revId": "f1ed34b22b7c5dd70a161eb2466c1de5137ae0cb",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
