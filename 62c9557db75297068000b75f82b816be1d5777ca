@@ -24,6 +24,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4219b189_9d85caa3",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001621
+      },
+      "writtenOn": "2026-08-31T16:22:27Z",
+      "side": 1,
+      "message": "Sure, I\u0027ve removed this option. It can be added later if it is deemed appropriate.",
+      "parentUuid": "1338fa2b_3c67d105",
+      "range": {
+        "startLine": 101,
+        "startChar": 56,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b42636_095a2261",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-28T11:29:10Z",
       "side": 1,
       "message": "```suggestion\n\n    return  endpoint.starts_with(\u0027/\u0027)\n                             ? sdbusplus::object_path(endpoint)\n                             : inventoryRoot / endpoint;\n\n```\n\ndirect access to  `.str` is deprecated",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d784e5d_16895322",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001621
+      },
+      "writtenOn": "2026-08-31T16:22:27Z",
+      "side": 1,
+      "message": "This code goes away with the relative path support. Can be addressed if the relative path option is added later.",
+      "parentUuid": "f5b42636_095a2261",
       "range": {
         "startLine": 114,
         "startChar": 1,
@@ -108,6 +156,30 @@
       "side": 1,
       "message": "I\u0027m thinking about a case where someone might accidentally put something like\n```\n    \"forward\": \"powering\"\n```\n\nwhich would not make sense for an LED group. IMO configuration should be checked by the application before use to fail fast (error on configuration parsing) rather than leaving the misconfiguration bug to be later found during testing.\n\nIdeally this would happen at build time like with EM config validation feature but that\u0027s not something led manager currently supports AFAIK.",
       "parentUuid": "f18f8d88_8c12cdf8",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcaf573_5a00dc30",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001621
+      },
+      "writtenOn": "2026-08-31T16:22:27Z",
+      "side": 1,
+      "message": "Added validation of the associations. Invalid association name will be handled like other configuration errors, the entry will be skipped and an error will be logged.\n\nNote: The associations are not published in the headers for sdbusplus so am using a hard-coded list of the documented assocations for the Led.Group. Updates to the allowed ones will require updates to the validation here as well.",
+      "parentUuid": "43eac9a9_e0ae547a",
       "range": {
         "startLine": 132,
         "startChar": 1,
