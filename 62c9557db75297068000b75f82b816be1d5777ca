@@ -188,6 +188,30 @@
       },
       "revId": "62c9557db75297068000b75f82b816be1d5777ca",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b387012a_047eab2c",
+        "filename": "manager/json-parser.hpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-08-31T17:02:09Z",
+      "side": 1,
+      "message": "FWIW here\u0027s an old patch to add the association names to the generated code\n\nhttps://gerrit.openbmc.org/c/openbmc/sdbusplus/+/85421\n\nmaybe we can revive that at some point.",
+      "parentUuid": "7fcaf573_5a00dc30",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "62c9557db75297068000b75f82b816be1d5777ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
