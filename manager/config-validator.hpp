@@ -29,7 +29,7 @@ enum ConfigValidationError
     // Group priorities were not unique
     DuplicateGroupPriority,
 };
-}
+} // namespace error
 
 class ConfigValidationException : std::runtime_error
 {
