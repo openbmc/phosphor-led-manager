@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a964aed_d81d0762",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-10-16T17:30:29Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that this is sufficient reason for inventing a new DSL-in-JSON.  Entity-manager has a DSL-in-JSON but that is because the things it is replacing are dynamic; what we\u0027re proposing here is entirely for static reasons.  Is maintaining a new DSL really that beneficial from a writing-a-new-config perspective?  Can\u0027t you just tell your coding agent to expand the config?  \"Please add me 4 fans that all have this LED structure:\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "f48cc1b087a500cbc35d59d37ce1754a9b7a89c8",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
