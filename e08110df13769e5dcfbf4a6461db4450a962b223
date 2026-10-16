@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7521d023_9bb43dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-10-16T15:56:00Z",
+      "side": 1,
+      "message": "the bus traffic due to retry was observed in yv4 qemu, i guess at least this dts patch is missing in upstream kernel\n\nhttps://lore.kernel.org/all/d90f338ca7a07d3e95ee6da08d84a74aeb7d866d.camel@codeconstruct.com.au/\n\ndue to the missing LEDs the service retries.",
+      "revId": "e08110df13769e5dcfbf4a6461db4450a962b223",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
