@@ -150,6 +150,9 @@ class Manager
     /** @brief Timer used for LEDs handler callback*/
     sdeventplus::utility::Timer<sdeventplus::ClockId::Monotonic> timer;
 
+    /** @brief Bounded backoff for unavailable physical LEDs */
+    std::chrono::seconds retryInterval{1};
+
     /** @brief Contains the required set of assert LEDs action */
     ActionSet reqLedsAssert;
 
