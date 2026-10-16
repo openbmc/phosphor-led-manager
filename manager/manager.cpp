@@ -187,6 +187,7 @@ void Manager::driveLEDs(ActionSet& ledsAssert, ActionSet& ledsDeAssert)
         {reqLedsAssert, ledsAssert}, {reqLedsDeAssert, ledsDeAssert}};
 
     timer.setEnabled(false);
+    retryInterval = std::chrono::seconds(1);
     std::set_union(ledsAssert.begin(), ledsAssert.end(), ledsDeAssert.begin(),
                    ledsDeAssert.end(),
                    std::inserter(newReqChangedLeds, newReqChangedLeds.begin()),
@@ -322,10 +323,12 @@ void Manager::driveLedsHandler(void)
     if (reqLedsDeAssert.empty() && reqLedsAssert.empty())
     {
         timer.setEnabled(false);
+        retryInterval = std::chrono::seconds(1);
     }
     else
     {
-        timer.restartOnce(std::chrono::seconds(1));
+        timer.restartOnce(retryInterval);
+        retryInterval = std::min(retryInterval * 2, std::chrono::seconds(60));
     }
 
     return;
