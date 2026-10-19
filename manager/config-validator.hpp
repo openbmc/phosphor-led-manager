@@ -31,7 +31,7 @@ enum ConfigValidationError
 };
 } // namespace error
 
-class ConfigValidationException : std::runtime_error
+class ConfigValidationException : public std::runtime_error
 {
   public:
     error::ConfigValidationError reason;
