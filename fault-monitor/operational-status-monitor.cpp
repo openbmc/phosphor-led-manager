@@ -86,7 +86,20 @@ std::vector<std::string> Monitor::getLedGroupPaths(
         return {};
     }
 
-    return std::get<std::vector<std::string>>(endpoint);
+    // getProperty() returns a default constructed PropertyValue when the
+    // object or the service behind it does not exist.  That default holds a
+    // uint8_t, so an unchecked std::get<> throws bad_variant_access out of
+    // this D-Bus signal handler and takes the daemon down.
+    const auto* endpoints = std::get_if<std::vector<std::string>>(&endpoint);
+    if (endpoints == nullptr)
+    {
+        lg2::info(
+            "No endpoints found for the fault LED association, PATH = {PATH}",
+            "PATH", faultLedAssociation);
+        return {};
+    }
+
+    return *endpoints;
 }
 
 void Monitor::updateAssertedProperty(
