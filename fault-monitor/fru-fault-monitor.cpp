@@ -132,6 +132,19 @@ void action(sdbusplus::bus_t& bus, const std::string& path, bool assert)
     return;
 }
 
+void Add::watch(sdbusplus::bus_t& bus, const std::string& path)
+{
+    // Ensure only one watch per FRU to prevent memory growth from duplicate
+    // logs.
+    auto [it, inserted] = removeWatches.try_emplace(path);
+    if (inserted)
+    {
+        it->second = std::make_unique<Remove>(bus, path);
+    }
+
+    action(bus, path, true);
+}
+
 void Add::created(sdbusplus::message_t& msg)
 {
     auto bus = msg.get_bus();
@@ -178,9 +191,7 @@ void Add::created(sdbusplus::message_t& msg)
     {
         if (std::get<1>(item) == CALLOUT_REV_ASSOCIATION)
         {
-            removeWatches.emplace_back(
-                std::make_unique<Remove>(bus, std::get<2>(item)));
-            action(bus, std::get<2>(item), true);
+            watch(bus, std::get<2>(item));
         }
     }
 
@@ -248,9 +259,7 @@ void Add::processExistingCallouts(sdbusplus::bus_t& bus)
         {
             if (std::get<1>(item) == CALLOUT_REV_ASSOCIATION)
             {
-                removeWatches.emplace_back(
-                    std::make_unique<Remove>(bus, std::get<2>(item)));
-                action(bus, std::get<2>(item), true);
+                watch(bus, std::get<2>(item));
             }
         }
     }
