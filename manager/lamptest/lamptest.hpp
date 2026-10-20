@@ -112,8 +112,12 @@ class LampTest
     std::vector<std::string> skipUpdateLEDs;
 
     /** @brief Start and restart lamp test depending on what is the current
-     *         state. */
-    void start();
+     *         state.
+     *
+     *  @return True if the lamp test is running, false if it could not be
+     *          started.
+     */
+    bool start();
 
     /** @brief Stop lamp test. */
     void stop();
