@@ -178,7 +178,7 @@ void LampTest::storePhysicalLEDsStates()
     }
 }
 
-void LampTest::start()
+bool LampTest::start()
 {
     if (isLampTestRunning)
     {
@@ -188,7 +188,7 @@ void LampTest::start()
         // Notify host to reset the timer
         doHostLampTest(true);
 
-        return;
+        return true;
     }
 
     // Get paths of all the Physical LED objects
@@ -203,7 +203,7 @@ void LampTest::start()
             "Failed to call the SubTreePaths method: {ERROR}, ledPath: {PATH}, ledInterface: {INTERFACE}",
             "ERROR", e, "PATH", phyLedPath, "INTERFACE",
             LedPhysical::interface);
-        return;
+        return false;
     }
 
     // Get physical LEDs states before lamp test
@@ -244,6 +244,8 @@ void LampTest::start()
 
         manager.drivePhysicalLED(path, Layout::Action::On, 0, 0);
     }
+
+    return true;
 }
 
 void LampTest::timeOutHandler()
@@ -267,10 +269,9 @@ bool LampTest::requestHandler(Group* group, bool value)
 
     if (value)
     {
-        start();
-
-        // Return true in both cases (F -> T && T -> T)
-        return true;
+        // Propagate a failed start: the caller keeps the previous Asserted
+        // value instead of reporting a lamp test that never began.
+        return start();
     }
     else
     {
