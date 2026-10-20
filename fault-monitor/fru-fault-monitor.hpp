@@ -113,6 +113,10 @@ class Add
 
     std::vector<std::unique_ptr<Remove>> removeWatches;
 
+    /** @brief Set of currently watched inventory paths
+     */
+    std::unordered_set<std::string> watchedPaths;
+
     /** @brief Callback function for fru fault created
      *  @param[in] msg       - Data associated with subscribed signal
      */
@@ -122,6 +126,13 @@ class Add
      *  @param[in] bus - The Dbus bus object
      */
     void processExistingCallouts(sdbusplus::bus_t& bus);
+
+    /** @brief Watch the fault association of a FRU and assert its LED group
+     *
+     *  @param[in] bus  - The D-Bus object
+     *  @param[in] path - Inventory path of the faulty unit
+     */
+    void watch(sdbusplus::bus_t& bus, const std::string& path);
 };
 } // namespace monitor
 } // namespace fault
