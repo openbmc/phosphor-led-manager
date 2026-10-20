@@ -31,15 +31,13 @@ void Serialize::storeGroups(const std::string& group, bool asserted)
     // Asserted property is true, it is inserted into archive.
     // If the name of asserted group exist in the archive and the Asserted
     // property is false, entry is removed from the archive.
-    auto iter = savedGroups.find(group);
-    if (iter != savedGroups.end() && !asserted)
+    if (asserted)
     {
-        savedGroups.erase(iter);
+        savedGroups.insert(group);
     }
-
-    if (iter == savedGroups.end() && asserted)
+    else
     {
-        savedGroups.emplace(group);
+        savedGroups.erase(group);
     }
 
     auto dir = path.parent_path();
