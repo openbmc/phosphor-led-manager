@@ -37,35 +37,11 @@ class Manager
     Manager(Manager&&) = delete;
     Manager& operator=(Manager&&) = delete;
 
-    /** @brief Special comparator for finding set difference */
-    static bool ledComp(const phosphor::led::Layout::LedAction& left,
-                        const phosphor::led::Layout::LedAction& right)
-    {
-        // Example :
-        // If FIRST_1 is {fan0, 1, 1} and FIRST_2 is {fan0, 2, 2},
-        // with default priority of Blink, this comparator would return
-        // false. But considering the priority, this comparator would need
-        // to return true so that we consider appropriate set and in
-        // this case its {fan0, 1, 1}
-        if (left.name == right.name)
-        {
-            return left.action != right.action;
-        }
-        return left.name < right.name;
-    }
-
     /** @brief Comparator for finding LEDs to be DeAsserted */
     static bool ledLess(const phosphor::led::Layout::LedAction& left,
                         const phosphor::led::Layout::LedAction& right)
     {
         return left.name < right.name;
-    }
-
-    /** @brief Comparator for helping unique_copy */
-    static bool ledEqual(const phosphor::led::Layout::LedAction& left,
-                         const phosphor::led::Layout::LedAction& right)
-    {
-        return left.name == right.name;
     }
 
     /** @brief static global map constructed at compile time */
