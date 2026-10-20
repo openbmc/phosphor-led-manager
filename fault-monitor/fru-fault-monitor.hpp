@@ -6,6 +6,7 @@
 #include <sdbusplus/server.hpp>
 
 #include <string>
+#include <unordered_map>
 
 namespace phosphor
 {
@@ -111,7 +112,9 @@ class Add
     /** @brief sdbusplus signal match for fault created */
     sdbusplus::match matchCreated;
 
-    std::vector<std::unique_ptr<Remove>> removeWatches;
+    /** @brief Removal watches keyed by inventory path, at most one per FRU
+     */
+    std::unordered_map<std::string, std::unique_ptr<Remove>> removeWatches;
 
     /** @brief Callback function for fru fault created
      *  @param[in] msg       - Data associated with subscribed signal
@@ -122,6 +125,13 @@ class Add
      *  @param[in] bus - The Dbus bus object
      */
     void processExistingCallouts(sdbusplus::bus_t& bus);
+
+    /** @brief Watch the fault association of a FRU and assert its LED group
+     *
+     *  @param[in] bus  - The D-Bus object
+     *  @param[in] path - Inventory path of the faulty unit
+     */
+    void watch(sdbusplus::bus_t& bus, const std::string& path);
 };
 } // namespace monitor
 } // namespace fault
