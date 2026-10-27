@@ -1,5 +1,6 @@
 #include "fru-fault-monitor.hpp"
 
+#include <org/freedesktop/DBus/ObjectManager/common.hpp>
 #include <phosphor-logging/elog-errors.hpp>
 #include <phosphor-logging/elog.hpp>
 #include <phosphor-logging/lg2.hpp>
@@ -11,6 +12,7 @@
 #include <xyz/openbmc_project/ObjectMapper/common.hpp>
 
 using ObjectMapper = sdbusplus::common::xyz::openbmc_project::ObjectMapper;
+using ObjectManager = sdbusplus::common::org::freedesktop::d_bus::ObjectManager;
 using AssociationDefinitions =
     sdbusplus::common::xyz::openbmc_project::association::Definitions;
 using LoggingEntry = sdbusplus::common::xyz::openbmc_project::logging::Entry;
@@ -28,16 +30,12 @@ namespace monitor
 
 using namespace phosphor::logging;
 
-static constexpr auto objMgrIntf = "org.freedesktop.DBus.ObjectManager";
 static constexpr auto ledGroups = "/xyz/openbmc_project/led/groups/";
 
 using AssociationList =
     std::vector<std::tuple<std::string, std::string, std::string>>;
-using Attributes = std::variant<bool, AssociationList>;
-using PropertyName = std::string;
-using PropertyMap = std::unordered_map<PropertyName, Attributes>;
-using InterfaceName = std::string;
-using InterfaceMap = std::unordered_map<InterfaceName, PropertyMap>;
+using InterfaceMap =
+    ObjectManager::get_managed_objects_t::return_type::mapped_type;
 
 using Service = std::string;
 using Path = std::string;
@@ -58,7 +56,8 @@ std::string getService(sdbusplus::bus_t& bus, const std::string& path)
     auto mapper = bus.new_method_call(
         ObjectMapper::default_service, ObjectMapper::instance_path,
         ObjectMapper::interface, ObjectMapper::method_names::get_object);
-    mapper.append(path.c_str(), std::vector<std::string>({objMgrIntf}));
+    mapper.append(path.c_str(),
+                  std::vector<std::string>({ObjectManager::interface}));
 
     std::unordered_map<std::string, std::vector<std::string>> mapperResponse;
     try
