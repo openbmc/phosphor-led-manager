@@ -34,7 +34,7 @@ TEST_F(LedTest, assertSingleLedOn)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -66,7 +66,7 @@ TEST_F(LedTest, assertSingleLedBlink)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -98,7 +98,7 @@ TEST_F(LedTest, assertSingleLedOnAndreAssert)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -144,7 +144,7 @@ TEST_F(LedTest, assertMultipleLedOn)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -180,7 +180,7 @@ TEST_F(LedTest, assertMultipleLedBlink)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -216,7 +216,7 @@ TEST_F(LedTest, assertMultipleLedBlinkAndDeAssert)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -246,7 +246,7 @@ TEST_F(LedTest, assertMultipleLedBlinkAndDeAssert)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -282,7 +282,7 @@ TEST_F(LedTest, assertMultipleLedBlinkAndDeAssertTwice)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -312,7 +312,7 @@ TEST_F(LedTest, assertMultipleLedBlinkAndDeAssertTwice)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -361,7 +361,7 @@ TEST_F(LedTest, assertMultipleLedOnAndBlink)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::Blink, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -401,7 +401,7 @@ TEST_F(LedTest, assertTwoGroupsOnWithDistinctLEDOn)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -431,7 +431,7 @@ TEST_F(LedTest, assertTwoGroupsOnWithDistinctLEDOn)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Four", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::Blink},
@@ -453,9 +453,9 @@ TEST_F(LedTest, assertTwoGroupsOnWithDistinctLEDOn)
 }
 
 /** @brief Assert 2 groups having one of the LEDs common */
-TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOn)
+TEST_F(LedTest, asserttwoGroupsWithOneCommonLEDOn)
 {
-    Manager manager(bus, twoGroupsWithOneComonLEDOn);
+    Manager manager(bus, twoGroupsWithOneCommonLEDOn);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -467,7 +467,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOn)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -497,7 +497,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOn)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Four", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -518,9 +518,9 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOn)
 
 /** @brief Assert 2 groups having one of the LEDs common but having Blink as
  * priority and Deassert*/
-TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertB)
+TEST_F(LedTest, asserttwoGroupsWithOneCommonLEDOnOneLEDBlinkPriorityAndDeAssertB)
 {
-    Manager manager(bus, twoGroupsWithOneComonLEDOnOneLEDBlinkPriority);
+    Manager manager(bus, twoGroupsWithOneCommonLEDOnOneLEDBlinkPriority);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -532,7 +532,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertB)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -562,7 +562,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertB)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // Does not action on [Three] since  priority is [Blink]
         ActionSet refAssert = {
             {"Four", phosphor::led::Layout::Action::On, 0, 0,
@@ -591,7 +591,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertB)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAssserted populated with these.
+        // Need just the ledsDeAsserted populated with these.
         ActionSet refDeAssert = {
             {"Four", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -613,9 +613,9 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertB)
 
 /** @brief Assert 2 groups having one of the LEDs common but having Blink as
  * priority and Deassert A */
-TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertA)
+TEST_F(LedTest, asserttwoGroupsWithOneCommonLEDOnOneLEDBlinkPriorityAndDeAssertA)
 {
-    Manager manager(bus, twoGroupsWithOneComonLEDOnOneLEDBlinkPriority);
+    Manager manager(bus, twoGroupsWithOneCommonLEDOnOneLEDBlinkPriority);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -627,7 +627,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertA)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -657,7 +657,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertA)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Three] does not get actioned since it has Blink priority
         ActionSet refAssert = {
             {"Four", phosphor::led::Layout::Action::On, 0, 0,
@@ -686,7 +686,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertA)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAssserted populated with these.
+        // Need just the ledsDeAsserted populated with these.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -720,9 +720,9 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDBlinkPriorityAndDeAssertA)
 
 /** @brief Assert 2 groups having one of the LEDs common but having ON as
  * priority And Deassert A */
-TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertA)
+TEST_F(LedTest, asserttwoGroupsWithOneCommonLEDOnOneLEDOnPriorityAndDeAssertA)
 {
-    Manager manager(bus, twoGroupsWithOneComonLEDOnPriority);
+    Manager manager(bus, twoGroupsWithOneCommonLEDOnPriority);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -734,7 +734,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertA)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -764,7 +764,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertA)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // Three is set to ON due to ON priority.
         ActionSet refAssert = {
             {"Three", phosphor::led::Layout::Action::On, 0, 0,
@@ -794,7 +794,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertA)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAssserted populated with these.
+        // Need just the ledsDeAsserted populated with these.
         // [Three] stays in [On] since [B] has it [On]
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
@@ -816,9 +816,9 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertA)
 
 /** @brief Assert 2 groups having one of the LEDs common but having ON as
  * priority And Deassert B */
-TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertB)
+TEST_F(LedTest, asserttwoGroupsWithOneCommonLEDOnOneLEDOnPriorityAndDeAssertB)
 {
-    Manager manager(bus, twoGroupsWithOneComonLEDOnPriority);
+    Manager manager(bus, twoGroupsWithOneCommonLEDOnPriority);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -830,7 +830,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertB)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -860,7 +860,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertB)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // Three is set to ON due to ON priority.
         ActionSet refAssert = {
             {"Three", phosphor::led::Layout::Action::On, 0, 0,
@@ -890,7 +890,7 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertB)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAssserted populated with these.
+        // Need just the ledsDeAsserted populated with these.
         ActionSet refDeAssert = {
             {"Four", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -924,9 +924,9 @@ TEST_F(LedTest, asserttwoGroupsWithOneComonLEDOnOneLEDOnPriorityAndDeAssertB)
 }
 
 /** @brief Assert 2 groups having multiple common LEDs in Same State */
-TEST_F(LedTest, assertTwoGroupsWithMultiplComonLEDOnAndDeAssert)
+TEST_F(LedTest, assertTwoGroupsWithMultiplCommonLEDOnAndDeAssert)
 {
-    Manager manager(bus, twoGroupsWithMultiplComonLEDOn);
+    Manager manager(bus, twoGroupsWithMultiplCommonLEDOn);
     {
         // Assert Set-B
         ActionSet ledsAssert{};
@@ -938,7 +938,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultiplComonLEDOnAndDeAssert)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Two", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -970,7 +970,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultiplComonLEDOnAndDeAssert)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -996,7 +996,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultiplComonLEDOnAndDeAssert)
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAssserted populated with these.
+        // Need just the ledsDeAsserted populated with these.
         ActionSet refDeAssert = {
             {"Six", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1016,9 +1016,9 @@ TEST_F(LedTest, assertTwoGroupsWithMultiplComonLEDOnAndDeAssert)
 }
 
 /** @brief Assert 2 groups having multiple LEDs common in different state */
-TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateBandA)
+TEST_F(LedTest, assertTwoGroupsWithMultipleCommonLEDInDifferentStateBandA)
 {
-    Manager manager(bus, twoGroupsWithMultipleComonLEDInDifferentState);
+    Manager manager(bus, twoGroupsWithMultipleCommonLEDInDifferentState);
     {
         // Assert Set-B
         ActionSet ledsAssert{};
@@ -1030,7 +1030,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateBandA)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Two", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1062,7 +1062,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateBandA)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these
+        // Need just the ledsAsserted populated with these
         // [Two] remains [On] due to higher priority.
         // [Three] remains [Blink]
         ActionSet refAssert = {
@@ -1084,9 +1084,9 @@ TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateBandA)
 }
 
 /** @brief Assert 2 groups having multiple LEDs common in different state */
-TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateAtoB)
+TEST_F(LedTest, assertTwoGroupsWithMultipleCommonLEDInDifferentStateAtoB)
 {
-    Manager manager(bus, twoGroupsWithMultipleComonLEDInDifferentState);
+    Manager manager(bus, twoGroupsWithMultipleCommonLEDInDifferentState);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -1098,7 +1098,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateAtoB)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.'Two' gets to Blink
+        // Need just the ledsAsserted populated with these.'Two' gets to Blink
         // due to higher priority.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
@@ -1131,7 +1131,7 @@ TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateAtoB)
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Three] remains [Blink] from previous
         // [Two] moves to [On] from [Blink] due to [On] priority
         ActionSet refAssert = {
@@ -1158,9 +1158,9 @@ TEST_F(LedTest, assertTwoGroupsWithMultipleComonLEDInDifferentStateAtoB)
  *  DeAssert twice
  */
 TEST_F(LedTest,
-       assertTwoGroupsWithMultipleComonLEDInDifferentStateAtoBDeAssertTwice)
+       assertTwoGroupsWithMultipleCommonLEDInDifferentStateAtoBDeAssertTwice)
 {
-    Manager manager(bus, twoGroupsWithMultipleComonLEDInDifferentState);
+    Manager manager(bus, twoGroupsWithMultipleCommonLEDInDifferentState);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -1172,7 +1172,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1204,7 +1204,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] turns [On] due to priority
         // [Three] remains [Blink]
         ActionSet refAssert = {
@@ -1236,7 +1236,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refDeAssert = {
             {"Five", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1278,7 +1278,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1318,10 +1318,10 @@ TEST_F(LedTest,
  *  mixed priority. DeAssert-A
  */
 TEST_F(LedTest,
-       assertTwoGroupsWithMultipleComonLEDInDifferentStateDiffPriorityAandB)
+       assertTwoGroupsWithMultipleCommonLEDInDifferentStateDiffPriorityAndB)
 {
     Manager manager(bus,
-                    twoGroupsWithMultipleComonLEDInDifferentStateDiffPriority);
+                    twoGroupsWithMultipleCommonLEDInDifferentStateDiffPriority);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -1333,7 +1333,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1367,7 +1367,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] gets to [ON] due to higher priority.
         // [Three] remains on since it never was in [Blink] before
         // [Ten] remains [Blink] due to priority: [Blink]
@@ -1400,7 +1400,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAsssert populated with these.
+        // Need just the ledsDeAssert populated with these.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1409,7 +1409,7 @@ TEST_F(LedTest,
         };
         EXPECT_EQ(refDeAssert.size(), ledsDeAssert.size());
 
-        // Need just the ledsAsssert populated with these.
+        // Need just the ledsAssert populated with these.
         // [Ten] Moves to [On] since there is no prior [Blink]
         // [Three] remains [On] since it never changed state.
         // [Two] remains [On] since it did not go back
@@ -1433,10 +1433,10 @@ TEST_F(LedTest,
  */
 TEST_F(
     LedTest,
-    assertTwoGroupsWithMultipleComonLEDInDifferentStateDiffPriorityAandBDeAssertB)
+    assertTwoGroupsWithMultipleCommonLEDInDifferentStateDiffPriorityAndBDeAssertB)
 {
     Manager manager(bus,
-                    twoGroupsWithMultipleComonLEDInDifferentStateDiffPriority);
+                    twoGroupsWithMultipleCommonLEDInDifferentStateDiffPriority);
     {
         // Assert Set-A
         ActionSet ledsAssert{};
@@ -1448,7 +1448,7 @@ TEST_F(
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1482,7 +1482,7 @@ TEST_F(
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] gets to [ON] due to higher priority.
         // [Three] remains on since it never was in [Blink] before
         // [Ten] remains [Blink] due to priority: [Blink]
@@ -1515,7 +1515,7 @@ TEST_F(
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsDeAsssert populated with these.
+        // Need just the ledsDeAssert populated with these.
         ActionSet refDeAssert = {
             {"Five", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1524,7 +1524,7 @@ TEST_F(
         };
         EXPECT_EQ(refDeAssert.size(), ledsDeAssert.size());
 
-        // Need just the ledsAsssert populated with these.
+        // Need just the ledsAssert populated with these.
         // [Ten] remains [Blink] since it did not move to [On]
         // [Three] remains [On] since it never changed state.
         // [Two] moves to [Blink] since there is no prior [On]
@@ -1547,10 +1547,10 @@ TEST_F(
  *  mixed priority.
  */
 TEST_F(LedTest,
-       assertTwoGroupsWithMultipleComonLEDInDifferentStateDiffPriorityBandA)
+       assertTwoGroupsWithMultipleCommonLEDInDifferentStateDiffPriorityBandA)
 {
     Manager manager(bus,
-                    twoGroupsWithMultipleComonLEDInDifferentStateDiffPriority);
+                    twoGroupsWithMultipleCommonLEDInDifferentStateDiffPriority);
     {
         // Assert Set-B
         ActionSet ledsAssert{};
@@ -1562,7 +1562,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Two", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1596,7 +1596,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] remains [ON] due to higher priority.
         // [Three] remains on since it never was in [Blink] before
         // [Ten] moves to [Blink] due to priority: [Blink]
@@ -1625,10 +1625,10 @@ TEST_F(LedTest,
  */
 TEST_F(
     LedTest,
-    assertTwoGroupsWithMultipleComonLEDInDifferentStateDiffPriorityBandADeAssertA)
+    assertTwoGroupsWithMultipleCommonLEDInDifferentStateDiffPriorityBandADeAssertA)
 {
     Manager manager(bus,
-                    twoGroupsWithMultipleComonLEDInDifferentStateDiffPriority);
+                    twoGroupsWithMultipleCommonLEDInDifferentStateDiffPriority);
     {
         // Assert Set-B
         ActionSet ledsAssert{};
@@ -1640,7 +1640,7 @@ TEST_F(
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Two", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1674,7 +1674,7 @@ TEST_F(
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] remains [ON] due to higher priority.
         // [Three] remains on since it never was in [Blink] before
         // [Ten] moves to [Blink] due to priority: [Blink]
@@ -1707,7 +1707,7 @@ TEST_F(
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Ten] remains [Blink] due to priority.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
@@ -1717,7 +1717,7 @@ TEST_F(
         };
         EXPECT_EQ(refDeAssert.size(), ledsDeAssert.size());
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] remains [ON] due to higher priority.
         // [Three] remains [On] since it never was in [Blink] before
         // [Ten] moves to [On] due to priority: [Blink]
@@ -1740,10 +1740,10 @@ TEST_F(
  *  mixed priority and then DeAssert twice.
  */
 TEST_F(LedTest,
-       assertTwoGroupsWithMultipleComonLEDInDifferentStateOnBlinkPriorityBandA)
+       assertTwoGroupsWithMultipleCommonLEDInDifferentStateOnBlinkPriorityBandA)
 {
     Manager manager(bus,
-                    twoGroupsWithMultipleComonLEDInDifferentStateDiffPriority);
+                    twoGroupsWithMultipleCommonLEDInDifferentStateDiffPriority);
     {
         // Assert Set-B
         ActionSet ledsAssert{};
@@ -1755,7 +1755,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refAssert = {
             {"Two", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},
@@ -1789,7 +1789,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, true, ledsAssert, ledsDeAssert);
         EXPECT_EQ(true, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Two] remains [ON] due to higher priority.
         // [Three] remains on since it never was in [Blink] before
         // [Ten] moves to [Blink] due to priority: [Blink]
@@ -1822,7 +1822,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         // [Ten] remains [Blink] due to priority.
         ActionSet refDeAssert = {
             {"Five", phosphor::led::Layout::Action::On, 0, 0,
@@ -1865,7 +1865,7 @@ TEST_F(LedTest,
             manager.setGroupState(group, false, ledsAssert, ledsDeAssert);
         EXPECT_EQ(false, result);
 
-        // Need just the ledsAssserted populated with these.
+        // Need just the ledsAsserted populated with these.
         ActionSet refDeAssert = {
             {"One", phosphor::led::Layout::Action::On, 0, 0,
              phosphor::led::Layout::Action::On},

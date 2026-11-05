@@ -94,7 +94,7 @@ static const phosphor::led::GroupMap twoGroupsWithDistinctLEDsOn = {
       }}},
 };
 
-static const phosphor::led::GroupMap twoGroupsWithOneComonLEDOn = {
+static const phosphor::led::GroupMap twoGroupsWithOneCommonLEDOn = {
     {"/xyz/openbmc_project/ledmanager/groups/MultipleLedsASet",
      {0,
       {
@@ -118,7 +118,7 @@ static const phosphor::led::GroupMap twoGroupsWithOneComonLEDOn = {
 };
 
 static const phosphor::led::GroupMap
-    twoGroupsWithOneComonLEDOnOneLEDBlinkPriority = {
+    twoGroupsWithOneCommonLEDOnOneLEDBlinkPriority = {
         {"/xyz/openbmc_project/ledmanager/groups/MultipleLedsASet",
          {0,
           {
@@ -141,7 +141,7 @@ static const phosphor::led::GroupMap
           }}},
 };
 
-static const phosphor::led::GroupMap twoGroupsWithOneComonLEDOnPriority = {
+static const phosphor::led::GroupMap twoGroupsWithOneCommonLEDOnPriority = {
     {"/xyz/openbmc_project/ledmanager/groups/MultipleLedsASet",
      {0,
       {
@@ -164,7 +164,7 @@ static const phosphor::led::GroupMap twoGroupsWithOneComonLEDOnPriority = {
       }}},
 };
 
-static const phosphor::led::GroupMap twoGroupsWithMultiplComonLEDOn = {
+static const phosphor::led::GroupMap twoGroupsWithMultiplCommonLEDOn = {
     {"/xyz/openbmc_project/ledmanager/groups/MultipleLedsASet",
      {0,
       {
@@ -190,7 +190,7 @@ static const phosphor::led::GroupMap twoGroupsWithMultiplComonLEDOn = {
 };
 
 static const phosphor::led::GroupMap
-    twoGroupsWithMultipleComonLEDInDifferentState = {
+    twoGroupsWithMultipleCommonLEDInDifferentState = {
         {"/xyz/openbmc_project/ledmanager/groups/MultipleLedsASet",
          {0,
           {
@@ -218,7 +218,7 @@ static const phosphor::led::GroupMap
 };
 
 static const phosphor::led::GroupMap
-    twoGroupsWithMultipleComonLEDInDifferentStateDiffPriority = {
+    twoGroupsWithMultipleCommonLEDInDifferentStateDiffPriority = {
         {"/xyz/openbmc_project/ledmanager/groups/MultipleLedsASet",
          {0,
           {
