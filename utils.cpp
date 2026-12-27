@@ -13,8 +13,8 @@ namespace utils
 {
 
 // Get service name
-std::string DBusHandler::getService(const std::string& path,
-                                    const std::string& interface)
+auto DBusHandler::getService(const std::string& path,
+                             const std::string& interface) -> std::string
 {
     using InterfaceList = std::vector<std::string>;
     std::unordered_map<std::string, std::vector<std::string>> mapperResponse;
@@ -41,8 +41,8 @@ std::string DBusHandler::getService(const std::string& path,
 }
 
 // Get all properties
-PropertyMap DBusHandler::getAllProperties(const std::string& objectPath,
-                                          const std::string& interface)
+auto DBusHandler::getAllProperties(const std::string& objectPath,
+                                   const std::string& interface) -> PropertyMap
 {
     PropertyMap properties;
 
@@ -65,9 +65,9 @@ PropertyMap DBusHandler::getAllProperties(const std::string& objectPath,
 }
 
 // Get the property name
-PropertyValue DBusHandler::getProperty(const std::string& objectPath,
-                                       const std::string& interface,
-                                       const std::string& propertyName)
+auto DBusHandler::getProperty(const std::string& objectPath,
+                              const std::string& interface,
+                              const std::string& propertyName) -> PropertyValue
 {
     PropertyValue value{};
 
@@ -107,8 +107,9 @@ void DBusHandler::setProperty(
     bus.call_noreply(method);
 }
 
-std::vector<std::string> DBusHandler::getSubTreePaths(
-    const std::string& objectPath, const std::string& interface)
+auto DBusHandler::getSubTreePaths(const std::string& objectPath,
+                                  const std::string& interface)
+    -> std::vector<std::string>
 {
     std::vector<std::string> paths;
 

@@ -59,7 +59,7 @@ class LampTest
      *
      *  @return Whether lamp test request is handled successfully or not.
      */
-    bool requestHandler(Group* group, bool value);
+    auto requestHandler(Group* group, bool value) -> bool;
 
     /** @brief Update physical LEDs states during lamp test and the lamp test is
      *         running
@@ -70,8 +70,8 @@ class LampTest
      *
      *  @return Is running lamp test, true running
      */
-    bool processLEDUpdates(const ActionSet& ledsAssert,
-                           const ActionSet& ledsDeAssert);
+    auto processLEDUpdates(const ActionSet& ledsAssert,
+                           const ActionSet& ledsDeAssert) -> bool;
 
     /** @brief Clear LEDs triggered by lamptest
      * When system reboots during lamptest, leds triggered by lamptest needs to
@@ -117,7 +117,7 @@ class LampTest
      *  @return True if the lamp test is running, false if it could not be
      *          started.
      */
-    bool start();
+    auto start() -> bool;
 
     /** @brief Stop lamp test. */
     void stop();
@@ -138,7 +138,7 @@ class LampTest
      *
      *  @return enumeration equivalent of the passed in string
      */
-    static Layout::Action getActionFromString(const std::string& str);
+    static auto getActionFromString(const std::string& str) -> Layout::Action;
 
     /** @brief Notify host to start / stop the lamp test
      *

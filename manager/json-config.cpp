@@ -33,7 +33,7 @@ JsonConfig::JsonConfig(sdbusplus::bus_t& bus, sdeventplus::Event& event) :
     }
 }
 
-bool JsonConfig::filePathExists(const std::vector<std::string>& names)
+auto JsonConfig::filePathExists(const std::vector<std::string>& names) -> bool
 {
     auto it =
         std::find_if(names.begin(), names.end(), [this](const auto& name) {
@@ -151,7 +151,7 @@ void JsonConfig::getFilePath()
 }
 
 /** Blocking call to find the JSON Config from DBus. */
-fs::path getJsonConfig()
+auto getJsonConfig() -> fs::path
 {
     // Get a new Dbus
     auto bus = sdbusplus::bus::new_bus();

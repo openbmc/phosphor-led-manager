@@ -10,7 +10,7 @@
 #include <gtest/gtest.h>
 
 /** Build a GroupMap from an inline JSON string via a temporary file. */
-static phosphor::led::GroupMap parseInline(const std::string& json)
+static auto parseInline(const std::string& json) -> phosphor::led::GroupMap
 {
     namespace fs = std::filesystem;
     auto tmp = fs::temp_directory_path() / "utest-group-assoc.json";
@@ -26,8 +26,8 @@ static phosphor::led::GroupMap parseInline(const std::string& json)
 using AssocTuple = phosphor::led::Layout::AssociationTuple;
 
 /** Return true if assocs contains a tuple with the given endpoint. */
-static bool hasEndpoint(const std::vector<AssocTuple>& assocs,
-                        const std::string& endpoint)
+static auto hasEndpoint(const std::vector<AssocTuple>& assocs,
+                        const std::string& endpoint) -> bool
 {
     return std::any_of(assocs.begin(), assocs.end(),
                        [&endpoint](const AssocTuple& t) {

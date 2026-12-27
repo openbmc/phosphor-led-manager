@@ -39,7 +39,7 @@ class Serialize
      *
      *  @return             - true: exist, false: does not exist
      */
-    bool getGroupSavedState(const std::string& objPath) const;
+    auto getGroupSavedState(const std::string& objPath) const -> bool;
 
   private:
     /** @brief restore asserted group names from SAVED_GROUPS_FILE

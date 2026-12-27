@@ -3,7 +3,7 @@
 #include "fru-fault-monitor.hpp"
 #include "operational-status-monitor.hpp"
 
-int main(void)
+auto main(void) -> int
 {
     /** @brief Dbus constructs used by Fault Monitor */
     sdbusplus::bus_t bus = sdbusplus::bus::new_default();
