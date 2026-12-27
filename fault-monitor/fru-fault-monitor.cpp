@@ -84,7 +84,8 @@ std::string getService(sdbusplus::bus_t& bus, const std::string& path)
     return mapperResponse.cbegin()->first;
 }
 
-void action(sdbusplus::bus_t& bus, const std::string& path, bool assert)
+void action(sdbusplus::bus_t& bus, const sdbusplus::object_path& path,
+            bool assert)
 {
     std::string service;
     try
@@ -99,16 +100,16 @@ void action(sdbusplus::bus_t& bus, const std::string& path, bool assert)
         return;
     }
 
-    auto pos = path.rfind('/');
-    if (pos == std::string::npos)
+    auto unit = path.filename();
+    if (unit.empty())
     {
+        std::string pathStr = path;
         using namespace xyz::openbmc_project::Common;
         report<InvalidArgumentErr>(
             InvalidArgument::ARGUMENT_NAME("path"),
-            InvalidArgument::ARGUMENT_VALUE(path.c_str()));
+            InvalidArgument::ARGUMENT_VALUE(pathStr.c_str()));
         return;
     }
-    auto unit = path.substr(pos + 1);
 
     std::string ledPath = ledGroups + unit + '_' + LED_FAULT;
 
@@ -132,13 +133,14 @@ void action(sdbusplus::bus_t& bus, const std::string& path, bool assert)
     return;
 }
 
-void Add::watch(sdbusplus::bus_t& bus, const std::string& path)
+void Add::watch(sdbusplus::bus_t& bus, const sdbusplus::object_path& path)
 {
     // Ensure only one watch per FRU to prevent memory growth from duplicate
     // logs.
-    if (!removeWatches.contains(path))
+    auto [it, inserted] = removeWatches.try_emplace(path);
+    if (inserted)
     {
-        removeWatches.emplace(path, std::make_unique<Remove>(bus, path));
+        it->second = std::make_unique<Remove>(bus, path);
     }
 
     action(bus, path, true);
