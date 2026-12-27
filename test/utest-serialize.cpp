@@ -10,7 +10,11 @@ TEST(SerializeTest, testStoreGroups)
 {
     namespace fs = std::filesystem;
 
-    static constexpr auto path = "config/led-save-group.json";
+    // Use a temporary file rather than a relative path: the test
+    // workdir is the source tree, so a relative path would leave an
+    // untracked file behind in test/config/.
+    auto path = fs::temp_directory_path() / "utest-led-save-group.json";
+    fs::remove(path);
     static constexpr auto bmcBooted =
         "/xyz/openbmc_project/led/groups/bmc_booted";
     static constexpr auto powerOn = "/xyz/openbmc_project/led/groups/power_on";
@@ -41,4 +45,6 @@ TEST(SerializeTest, testStoreGroups)
 
     newSerial.storeGroups(enclosureIdentify, false);
     ASSERT_EQ(false, newSerial.getGroupSavedState(enclosureIdentify));
+
+    fs::remove(path);
 }
