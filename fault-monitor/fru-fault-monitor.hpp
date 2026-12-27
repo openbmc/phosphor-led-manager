@@ -24,7 +24,8 @@ namespace monitor
  *  @param[in] path      -  Inventory path of the FRU
  *  @param[in] assert    -  Assert if true deassert if false
  */
-void action(sdbusplus::bus_t& bus, const std::string& path, bool assert);
+void action(sdbusplus::bus_t& bus, const sdbusplus::object_path& path,
+            bool assert);
 
 /** @class Remove
  *  @brief Implementation of LED handling after resolution of FRU fault
@@ -45,7 +46,7 @@ class Remove
      *  @param[in] bus  -  The Dbus bus object
      *  @param[in] path -  Inventory path to fru
      */
-    Remove(sdbusplus::bus_t& bus, const std::string& path) :
+    Remove(sdbusplus::bus_t& bus, const sdbusplus::object_path& path) :
         inventoryPath(path),
         matchRemoved(bus, match(path),
                      [this](sdbusplus::message_t& m) { removed(m); })
@@ -55,7 +56,7 @@ class Remove
 
   private:
     /** @brief inventory path of the FRU */
-    std::string inventoryPath;
+    sdbusplus::object_path inventoryPath;
 
     /** @brief sdbusplus signal matches for fault removed */
     sdbusplus::match matchRemoved;
@@ -68,13 +69,14 @@ class Remove
     /** @brief function to create fault remove match for a fru
      *  @param[in] path  - Inventory path of the faulty unit.
      */
-    static std::string match(const std::string& path)
+    static std::string match(const sdbusplus::object_path& path)
     {
         namespace MatchRules = sdbusplus::match_rules;
 
-        std::string matchStmt =
-            MatchRules::interfacesRemoved() +
-            MatchRules::argNpath(0, path + "/" + CALLOUT_REV_ASSOCIATION);
+        auto watchedPath = path / CALLOUT_REV_ASSOCIATION;
+
+        std::string matchStmt = MatchRules::interfacesRemoved() +
+                                MatchRules::argNpath(0, watchedPath.string());
 
         return matchStmt;
     }
@@ -114,7 +116,8 @@ class Add
 
     /** @brief Removal watches keyed by inventory path, at most one per FRU
      */
-    std::unordered_map<std::string, std::unique_ptr<Remove>> removeWatches;
+    std::unordered_map<sdbusplus::object_path, std::unique_ptr<Remove>>
+        removeWatches;
 
     /** @brief Callback function for fru fault created
      *  @param[in] msg       - Data associated with subscribed signal
@@ -131,7 +134,7 @@ class Add
      *  @param[in] bus  - The D-Bus object
      *  @param[in] path - Inventory path of the faulty unit
      */
-    void watch(sdbusplus::bus_t& bus, const std::string& path);
+    void watch(sdbusplus::bus_t& bus, const sdbusplus::object_path& path);
 };
 } // namespace monitor
 } // namespace fault
