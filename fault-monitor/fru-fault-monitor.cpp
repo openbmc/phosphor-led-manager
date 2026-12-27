@@ -53,7 +53,7 @@ using InvalidArgumentErr =
 
 using LedGroup = sdbusplus::common::xyz::openbmc_project::led::Group;
 
-std::string getService(sdbusplus::bus_t& bus, const std::string& path)
+auto getService(sdbusplus::bus_t& bus, const std::string& path) -> std::string
 {
     auto mapper = bus.new_method_call(
         ObjectMapper::default_service, ObjectMapper::instance_path,

@@ -72,8 +72,8 @@ class Monitor
      *
      * @return std::vector<std::string> - Vector of LED Group D-Bus object paths
      */
-    static std::vector<std::string> getLedGroupPaths(
-        const std::string& inventoryPath);
+    static auto getLedGroupPaths(const std::string& inventoryPath)
+        -> std::vector<std::string>;
 
     /**
      * @brief Update the Asserted property of the LED Group Manager.

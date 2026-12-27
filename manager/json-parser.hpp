@@ -25,7 +25,7 @@ using PriorityMap =
  *
  *  @return const Json - Json object
  */
-Json readJson(const fs::path& path);
+auto readJson(const fs::path& path) -> Json;
 
 /** @brief Returns action enum based on string
  *
@@ -33,19 +33,19 @@ Json readJson(const fs::path& path);
  *
  *  @return Action - action enum (On/Off/Blink)
  */
-phosphor::led::Layout::Action getAction(const std::string& action);
+auto getAction(const std::string& action) -> phosphor::led::Layout::Action;
 
 /** @brief Load JSON config and return led map (JSON version 1)
  *
  *  @return phosphor::led::GroupMap
  */
-phosphor::led::GroupMap loadJsonConfigV1(const Json& json);
+auto loadJsonConfigV1(const Json& json) -> phosphor::led::GroupMap;
 
 /** @brief Load JSON config and return led map
  *
  *  @return phosphor::led::GroupMap
  */
-phosphor::led::GroupMap loadJsonConfig(const fs::path& path);
+auto loadJsonConfig(const fs::path& path) -> phosphor::led::GroupMap;
 
 /** @brief Get led map from LED groups JSON config
  *
@@ -55,4 +55,4 @@ phosphor::led::GroupMap loadJsonConfig(const fs::path& path);
  *  @note if config is an empty string, daemon will interrogate dbus for
  *        compatible strings.
  */
-phosphor::led::GroupMap getSystemLedMap(fs::path config);
+auto getSystemLedMap(fs::path config) -> phosphor::led::GroupMap;

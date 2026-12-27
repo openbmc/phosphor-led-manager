@@ -20,7 +20,7 @@ namespace led
 
 namespace fs = std::filesystem;
 
-bool Serialize::getGroupSavedState(const std::string& objPath) const
+auto Serialize::getGroupSavedState(const std::string& objPath) const -> bool
 {
     return savedGroups.contains(objPath);
 }

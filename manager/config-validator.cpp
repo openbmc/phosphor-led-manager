@@ -18,7 +18,7 @@ using PriorityMap =
     std::unordered_map<std::string,
                        std::optional<phosphor::led::Layout::Action>>;
 
-static bool isUsingGroupPriority(const phosphor::led::GroupMap& ledMap)
+static auto isUsingGroupPriority(const phosphor::led::GroupMap& ledMap) -> bool
 {
     for (const auto& [_, group] : ledMap)
     {
@@ -30,8 +30,8 @@ static bool isUsingGroupPriority(const phosphor::led::GroupMap& ledMap)
     return false;
 }
 
-static std::string priorityToString(
-    const std::optional<phosphor::led::Layout::Action>& priority)
+static auto priorityToString(
+    const std::optional<phosphor::led::Layout::Action>& priority) -> std::string
 {
     if (!priority.has_value())
     {

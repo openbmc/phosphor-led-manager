@@ -69,7 +69,7 @@ class Remove
     /** @brief function to create fault remove match for a fru
      *  @param[in] path  - Inventory path of the faulty unit.
      */
-    static std::string match(const sdbusplus::object_path& path)
+    static auto match(const sdbusplus::object_path& path) -> std::string
     {
         namespace MatchRules = sdbusplus::match_rules;
 

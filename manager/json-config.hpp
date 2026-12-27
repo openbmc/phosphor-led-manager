@@ -39,7 +39,7 @@ class JsonConfig
      *
      * @return filesystem path
      */
-    inline const fs::path& getConfFile() const
+    inline auto getConfFile() const -> const fs::path&
     {
         return confFile;
     }
@@ -51,7 +51,7 @@ class JsonConfig
      *
      *  @return             -  True or False
      */
-    bool filePathExists(const std::vector<std::string>& names);
+    auto filePathExists(const std::vector<std::string>& names) -> bool;
 
     /**
      * @brief The interfacesAdded callback function that looks for
@@ -97,7 +97,7 @@ class JsonConfig
 };
 
 /** Blocking call to find the JSON Config from DBus. */
-fs::path getJsonConfig();
+auto getJsonConfig() -> fs::path;
 
 } // namespace led
 } // namespace phosphor

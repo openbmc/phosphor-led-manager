@@ -18,7 +18,7 @@
 #include <fstream>
 #include <string_view>
 
-Json readJson(const fs::path& path)
+auto readJson(const fs::path& path) -> Json
 {
     if (!fs::exists(path) || fs::is_empty(path))
     {
@@ -41,7 +41,7 @@ Json readJson(const fs::path& path)
     }
 }
 
-phosphor::led::Layout::Action getAction(const std::string& action)
+auto getAction(const std::string& action) -> phosphor::led::Layout::Action
 {
     if (action == "On")
     {
@@ -161,7 +161,7 @@ static void loadJsonConfigV1Group(const Json& entry,
     ledMap.emplace(objpath, groupLayout);
 }
 
-phosphor::led::GroupMap loadJsonConfigV1(const Json& json)
+auto loadJsonConfigV1(const Json& json) -> phosphor::led::GroupMap
 {
     phosphor::led::GroupMap ledMap{};
 
@@ -177,7 +177,7 @@ phosphor::led::GroupMap loadJsonConfigV1(const Json& json)
     return ledMap;
 }
 
-phosphor::led::GroupMap loadJsonConfig(const fs::path& path)
+auto loadJsonConfig(const fs::path& path) -> phosphor::led::GroupMap
 {
     auto json = readJson(path);
 
@@ -194,7 +194,7 @@ phosphor::led::GroupMap loadJsonConfig(const fs::path& path)
     }
 }
 
-phosphor::led::GroupMap getSystemLedMap(fs::path config)
+auto getSystemLedMap(fs::path config) -> phosphor::led::GroupMap
 {
     if (config.empty())
     {

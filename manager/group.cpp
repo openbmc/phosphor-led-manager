@@ -11,7 +11,7 @@ namespace led
 {
 
 /** @brief Overloaded Property Setter function */
-bool Group::asserted(bool value)
+auto Group::asserted(bool value) -> bool
 {
     if (customCallBack != nullptr)
     {

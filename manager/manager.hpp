@@ -38,8 +38,8 @@ class Manager
     Manager& operator=(Manager&&) = delete;
 
     /** @brief Comparator for finding LEDs to be DeAsserted */
-    static bool ledLess(const phosphor::led::Layout::LedAction& left,
-                        const phosphor::led::Layout::LedAction& right)
+    static auto ledLess(const phosphor::led::Layout::LedAction& left,
+                        const phosphor::led::Layout::LedAction& right) -> bool
     {
         return left.name < right.name;
     }
@@ -75,8 +75,8 @@ class Manager
      *
      *  @return                   -  Success or exception thrown
      */
-    bool setGroupState(const std::string& path, bool assert,
-                       ActionSet& ledsAssert, ActionSet& ledsDeAssert);
+    auto setGroupState(const std::string& path, bool assert,
+                       ActionSet& ledsAssert, ActionSet& ledsDeAssert) -> bool;
 
     /** @brief Finds the set of LEDs to operate on and executes action
      *
@@ -98,8 +98,8 @@ class Manager
      *
      *  @return:              -  0: success, -1: LED set failed
      */
-    int drivePhysicalLED(const std::string& objPath, Layout::Action action,
-                         uint8_t dutyOn, uint16_t period);
+    auto drivePhysicalLED(const std::string& objPath, Layout::Action action,
+                          uint8_t dutyOn, uint16_t period) -> int;
 
     /** @brief Set lamp test callback when enabled lamp test.
      *
@@ -149,7 +149,7 @@ class Manager
      *
      *  @return string equivalent of the passed in enumeration
      */
-    static std::string getPhysicalAction(Layout::Action action);
+    static auto getPhysicalAction(Layout::Action action) -> std::string;
 };
 
 } // namespace led

@@ -74,7 +74,7 @@ class Group : public GroupInherit
      *  @param[in]  value   -  True or False
      *  @return             -  Success or exception thrown
      */
-    bool asserted(bool value) override;
+    auto asserted(bool value) -> bool override;
 
   private:
     /** @brief Path of the group instance */

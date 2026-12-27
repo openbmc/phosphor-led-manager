@@ -18,8 +18,8 @@ using Json = nlohmann::json;
 static const fs::path lampTestIndicator =
     "/var/lib/phosphor-led-manager/lamp-test-running";
 
-bool LampTest::processLEDUpdates(const ActionSet& ledsAssert,
-                                 const ActionSet& ledsDeAssert)
+auto LampTest::processLEDUpdates(const ActionSet& ledsAssert,
+                                 const ActionSet& ledsDeAssert) -> bool
 {
     // If the physical LED status is updated during the lamp test, it should be
     // saved to Queue, and the queue will be processed after the lamp test is
@@ -101,7 +101,7 @@ void LampTest::stop()
     restorePhysicalLedStates();
 }
 
-Layout::Action LampTest::getActionFromString(const std::string& str)
+auto LampTest::getActionFromString(const std::string& str) -> Layout::Action
 {
     Layout::Action action = Layout::Action::Off;
 
@@ -178,7 +178,7 @@ void LampTest::storePhysicalLEDsStates()
     }
 }
 
-bool LampTest::start()
+auto LampTest::start() -> bool
 {
     if (isLampTestRunning)
     {
@@ -260,7 +260,7 @@ void LampTest::timeOutHandler()
     groupObj->asserted(false);
 }
 
-bool LampTest::requestHandler(Group* group, bool value)
+auto LampTest::requestHandler(Group* group, bool value) -> bool
 {
     if (groupObj == nullptr)
     {

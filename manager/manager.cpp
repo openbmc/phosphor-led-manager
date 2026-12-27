@@ -61,8 +61,9 @@ static auto getNewMapWithGroupPriorities(
     return newState;
 }
 
-static std::map<LedName, Layout::LedAction> getNewMapWithLEDPriorities(
+static auto getNewMapWithLEDPriorities(
     std::set<const Layout::GroupLayout*> assertedGroups)
+    -> std::map<LedName, Layout::LedAction>
 {
     std::map<LedName, Layout::LedAction> newState;
     // update the new map with the desired state
@@ -78,8 +79,8 @@ static std::map<LedName, Layout::LedAction> getNewMapWithLEDPriorities(
 }
 
 // create the resulting new map from all currently asserted groups
-std::map<LedName, Layout::LedAction> Manager::getNewMap(
-    std::set<const Layout::GroupLayout*> assertedGroups)
+auto Manager::getNewMap(std::set<const Layout::GroupLayout*> assertedGroups)
+    -> std::map<LedName, Layout::LedAction>
 {
     std::map<LedName, Layout::LedAction> newState;
 
@@ -110,8 +111,9 @@ std::map<LedName, Layout::LedAction> Manager::getNewMap(
 }
 
 // Assert -or- De-assert
-bool Manager::setGroupState(const std::string& path, bool assert,
+auto Manager::setGroupState(const std::string& path, bool assert,
                             ActionSet& ledsAssert, ActionSet& ledsDeAssert)
+    -> bool
 {
     if (assert)
     {
@@ -216,8 +218,9 @@ void Manager::driveLEDs(ActionSet& ledsAssert, ActionSet& ledsDeAssert)
 }
 
 // Calls into driving physical LED post choosing the action
-int Manager::drivePhysicalLED(const std::string& objPath, Layout::Action action,
-                              uint8_t dutyOn, uint16_t period)
+auto Manager::drivePhysicalLED(const std::string& objPath,
+                               Layout::Action action, uint8_t dutyOn,
+                               uint16_t period) -> int
 {
     try
     {
@@ -267,7 +270,7 @@ int Manager::drivePhysicalLED(const std::string& objPath, Layout::Action action,
 }
 
 /** @brief Returns action string based on enum */
-std::string Manager::getPhysicalAction(Layout::Action action)
+auto Manager::getPhysicalAction(Layout::Action action) -> std::string
 {
     namespace server = sdbusplus::xyz::openbmc_project::Led::server;
 

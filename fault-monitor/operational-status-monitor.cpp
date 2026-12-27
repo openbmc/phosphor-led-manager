@@ -60,8 +60,8 @@ void Monitor::matchHandler(sdbusplus::message_t& msg)
     }
 }
 
-std::vector<std::string> Monitor::getLedGroupPaths(
-    const std::string& inventoryPath)
+auto Monitor::getLedGroupPaths(const std::string& inventoryPath)
+    -> std::vector<std::string>
 {
     // Get endpoints from fType
     std::string faultLedAssociation = inventoryPath + "/fault_identifying";

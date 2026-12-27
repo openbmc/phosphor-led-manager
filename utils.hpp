@@ -33,7 +33,7 @@ class DBusHandler
 {
   public:
     /** @brief Get the bus connection. */
-    static auto& getBus()
+    static auto getBus() -> auto&
     {
         static auto bus = sdbusplus::bus::new_default();
         return bus;
@@ -48,8 +48,8 @@ class DBusHandler
      *  @return std::string  -  the D-Bus service name
      *
      */
-    static std::string getService(const std::string& path,
-                                  const std::string& interface);
+    static auto getService(const std::string& path,
+                           const std::string& interface) -> std::string;
 
     /** @brief Get All properties
      *
@@ -60,8 +60,8 @@ class DBusHandler
      *
      *  @throw sdbusplus::exception_t when it fails
      */
-    static PropertyMap getAllProperties(const std::string& objectPath,
-                                        const std::string& interface);
+    static auto getAllProperties(const std::string& objectPath,
+                                 const std::string& interface) -> PropertyMap;
 
     /** @brief Get property(type: variant)
      *
@@ -73,9 +73,9 @@ class DBusHandler
      *
      *  @throw sdbusplus::exception_t when it fails
      */
-    static PropertyValue getProperty(const std::string& objectPath,
-                                     const std::string& interface,
-                                     const std::string& propertyName);
+    static auto getProperty(const std::string& objectPath,
+                            const std::string& interface,
+                            const std::string& propertyName) -> PropertyValue;
 
     /** @brief Set D-Bus property
      *
@@ -98,8 +98,9 @@ class DBusHandler
      *
      *  @return std::vector<std::string> vector of subtree paths
      */
-    static std::vector<std::string> getSubTreePaths(
-        const std::string& objectPath, const std::string& interface);
+    static auto getSubTreePaths(const std::string& objectPath,
+                                const std::string& interface)
+        -> std::vector<std::string>;
 };
 
 } // namespace utils
